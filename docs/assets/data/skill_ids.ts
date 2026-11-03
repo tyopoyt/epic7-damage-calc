@@ -1950,4 +1950,14 @@ export const SkillIDs: Record<string, Record<string, string>> = {
         "s2": "sk_c1191_2",
         "s3": "sk_c1191_3"
     },
+    "bunny_girl_great_detective_moro": {
+        "s1": "sk_c2187_1",
+        "s2": "sk_c2187_2",
+        "s3": "sk_c2187_3"
+    },
+    "bunny_girl_mafia_yufine": {
+        "s1": "sk_c7016_1",
+        "s2": "sk_c7016_2",
+        "s3": "sk_c7016_3"
+    },
 }

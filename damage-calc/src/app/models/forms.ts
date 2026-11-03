@@ -294,6 +294,10 @@ export const FormDefaults: Record<string, {max?: number, min?: number, defaultVa
         icon: 'buffs/defense-mission-buff.png',
         default: false
     },
+    casterHasDetermination: {
+        icon: 'buffs/determination-buff.png',
+        default: false
+    },
     casterOverload: {
         icon: 'buffs/overload-buff.png',
         default: false
@@ -336,6 +340,14 @@ export const FormDefaults: Record<string, {max?: number, min?: number, defaultVa
     },
     casterHasOffenseMission: {
         icon: 'buffs/offense-mission-buff.png',
+        default: false
+    },
+    casterHasIncreasePenetration: {
+        icon: 'buffs/increase-penetration-buff.png',
+        default: false
+    },
+    casterHasIncreasePenetrationGreater: {
+        icon: 'buffs/increase-penetration-greater-buff.png',
         default: false
     },
     numberOfTargets: {
@@ -641,6 +653,7 @@ export class DamageFormData {
     casterHasGodOfBattle: boolean;
     casterHasCollapse: boolean;
     casterHasDefenseMission: boolean;
+    casterHasDetermination: boolean;
     casterOverload: boolean;
     casterEnergyDepletion: boolean;
     targetHasCollapse: boolean;
@@ -651,6 +664,8 @@ export class DamageFormData {
     casterHasBloodAura: boolean;
     casterHasKnowledgeOfTheStars: boolean;
     casterHasOffenseMission: boolean;
+    casterHasIncreasePenetration: boolean;
+    casterHasIncreasePenetrationGreater: boolean;
     casterHasFlameAlchemist: boolean;
     casterHasArchdemonsMight: boolean;
     casterHasImmensePower: boolean;
@@ -828,6 +843,7 @@ export class DamageFormData {
         this.casterEnergyDepletion = _.get(data, 'casterEnergyDepletion', false);
         this.casterHasCollapse = _.get(data, 'casterHasCollapse', false);
         this.casterHasDefenseMission = _.get(data, 'casterHasDefenseMission', false);
+        this.casterHasDetermination = _.get(data, 'casterHasDetermination', false);
         this.targetHasCollapse = _.get(data, 'targetHasCollapse', false);
         this.casterHasAbundance = _.get(data, 'casterHasAbundance', false);
         this.casterHasChallenge = _.get(data, 'casterHasChallenge', false);
@@ -836,6 +852,8 @@ export class DamageFormData {
         this.casterHasBloodAura = _.get(data, 'casterHasBloodAura', false);
         this.casterHasKnowledgeOfTheStars = _.get(data, 'casterHasKnowledgeOfTheStars', false);
         this.casterHasOffenseMission = _.get(data, 'casterHasOffenseMission', false);
+        this.casterHasIncreasePenetration = _.get(data, 'casterHasIncreasePenetration', false);
+        this.casterHasIncreasePenetrationGreater = _.get(data, 'casterHasIncreasePenetrationGreater', false);
         this.casterHasFlameAlchemist = _.get(data, 'casterHasFlameAlchemist', true);
         this.casterHasArchdemonsMight = _.get(data, 'casterHasArchdemonsMight', false);
         this.casterHasImmensePower = _.get(data, 'casterHasImmensePower', true);
@@ -1044,6 +1062,7 @@ export class DamageFormData {
                 * (!this.inBattleHP && this.casterHasSuperhumanization ? BattleConstants.superhumanization + 1 : 1)
                 * (!this.inBattleHP && this.casterHasGodOfBattle ? BattleConstants.casterHasGodOfBattle : 1)
                 * (!this.inBattleHP && this.casterHasDefenseMission ? BattleConstants.casterHasDefenseMission : 1)
+                * (!this.inBattleHP && this.casterHasDetermination ? BattleConstants.casterHasDetermination : 1)
                 * (!this.inBattleHP && this.casterLingeringFragranceStack ? (1 + this.casterLingeringFragranceStack * BattleConstants.lingeringFragrance) : 1)
                 * (!this.inBattleHP && this.casterDivinityStack ? (1 + this.casterDivinityStack * BattleConstants.divinity) : 1)
                );

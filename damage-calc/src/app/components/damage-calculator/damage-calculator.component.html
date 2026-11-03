@@ -201,6 +201,18 @@
                     {{'penetrationSet' | translate:'form'}}
                 </span>
             </mat-checkbox>
+            <mat-checkbox class="small-margin-top" [checked]="inputValues.casterHasIncreasePenetration" (change)="inputChange('casterHasIncreasePenetration', $event.checked)">
+                <span class="neat-container">
+                    <img class="png-icon medium tiny-margin-right" src="assets/buffs/increase-penetration-buff.png" alt="increase penetration buff">
+                    {{'casterHasIncreasePenetration' | translate:'form'}}
+                </span>
+            </mat-checkbox>
+            <mat-checkbox class="small-margin-top" [checked]="inputValues.casterHasIncreasePenetrationGreater" (change)="inputChange('casterHasIncreasePenetrationGreater', $event.checked)">
+                <span class="neat-container">
+                    <img class="png-icon medium tiny-margin-right" src="assets/buffs/increase-penetration-greater-buff.png" alt="increase penetration greater buff">
+                    {{'casterHasIncreasePenetrationGreater' | translate:'form'}}
+                </span>
+            </mat-checkbox>
             <mat-checkbox class="small-margin-top" [checked]="!!inputValues.torrentSetStack" (change)="inputChange('torrentSetStack', ($event.checked ? 1 : 0))">
                 <span class="neat-container">
                     <img class="png-icon medium tiny-margin-right" src="assets/sets/torrent-set.png" alt="Torrent set">

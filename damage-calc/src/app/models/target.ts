@@ -14,12 +14,16 @@ export class Target {
       const base = skill.penetrate(soulburn, inputValues, artifact, casterAttack, casterSpeed);
       const artifactPenetration = artifact.getDefensePenetration(inputValues.artifactLevel, inputValues, skill, soulburn, hitType);
       const set = (skill.isSingle(inputValues, soulburn)) && inputValues.penetrationSet ? BattleConstants.penetrationSet : 0;
+      const increasePen = (skill.isSingle(inputValues, soulburn)) && inputValues.casterHasIncreasePenetration ? BattleConstants.casterHasIncreasePenetration : 0;
+      const increasePenGreater = (skill.isSingle(inputValues, soulburn)) && inputValues.casterHasIncreasePenetrationGreater ? BattleConstants.casterHasIncreasePenetrationGreater : 0;
       const penResist = skill.id !== 'FixedPenetration' ? inputValues.penetrationResistance / 100 : 0;
 
       // Each source of penetration is mitigated by pen resist
       const totalPenetration = (1 - (base * (1 - penResist)))
                              * (1 - (set * (1 - penResist)))
                              * (1 - (artifactPenetration * (1 - penResist)))
+                             * (1 - (increasePen * (1 - penResist)))
+                             * (1 - (increasePenGreater * (1 - penResist)))
 
       return Math.min(1, totalPenetration);
     }

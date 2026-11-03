@@ -2218,6 +2218,65 @@ export const Heroes: Record<string, Hero> = {
       }),
     }
   }),
+  bunny_girl_great_detective_moro: new Hero({
+    element: HeroElement.light,
+    class: HeroClass.thief,
+    baseAttack: 1075,
+    baseDefense: 487,
+    baseHP: 5562,
+    skills: {
+      s1: new Skill({
+        id: 's1',
+        rate: () => 1,
+        pow: () => 1,
+        enhance: [0.05, 0, 0.1, 0, 0.15],
+        isSingle: () => true,
+      }),
+      s3: new Skill({
+        id: 's3',
+        rate: () => 1.5,
+        pow: () => 1,
+        enhance: [0.05, 0.05, 0, 0.1, 0.1],
+        isSingle: () => true,
+      }),
+    }
+  }),
+  bunny_girl_mafia_yufine: new Hero({
+    element: HeroElement.ice,
+    class: HeroClass.knight,
+    baseAttack: 894,
+    baseDefense: 694,
+    baseHP: 6840,
+    heroSpecific: ['casterMaxHP', 'casterHasDetermination'],
+    skills: {
+      s1: new Skill({
+        id: 's1',
+        hpScaling: true,
+        rate: () => 0.5,
+        pow: () => 1,
+        flat: (soulburn: boolean, inputValues: DamageFormData, artifact: Artifact) => inputValues.casterFinalMaxHP(artifact) * 0.05,
+        flatTip: () => ({ casterMaxHP: 5 }),
+        noCrit: true,
+        penetrate: () => 1,
+        enhance: [0.05, 0.05, 0.05, 0.05, 0.1],
+        isSingle: () => true,
+      }),
+      s1_bis: new Skill({
+        id: 's1_bis',
+        name: 'yufineSettlement',
+        hpScaling: true,
+        rate: () => 0.5,
+        pow: () => 1,
+        flat: (soulburn: boolean, inputValues: DamageFormData, artifact: Artifact) => inputValues.casterFinalMaxHP(artifact) * 0.15,
+        flatTip: () => ({ casterMaxHP: 15 }),
+        noCrit: true,
+        penetrate: () => 1,
+        enhanceFrom: 's1',
+        isExtra: true,
+        isAOE: () => true,
+      }),
+    }
+  }),
   butcher_corps_inquisitor: new Hero({
     element: HeroElement.fire,
     class: HeroClass.knight,

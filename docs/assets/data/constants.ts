@@ -20,6 +20,8 @@ export const BattleConstants: Record<string, number> = {
   'torrentSet': 0.1,
   'fervorSet': 0.2,
   'penetrationSet': 0.15,
+  'casterHasIncreasePenetration': 0.25,
+  'casterHasIncreasePenetrationGreater': 0.35,
   'targetDefenseUp': 0.6,
   'targetDefenseDown': -0.7,
   'target': 1.15,
@@ -47,6 +49,7 @@ export const BattleConstants: Record<string, number> = {
   'casterHasDefenseMission': 1.1,
   'casterHasIndomitable': 0.3,
   'casterHasMorale': 0.1,
+  'casterHasDetermination': 1.3,
   'lingeringFragrance': 0.05,
   'divinity': 0.2,
 };
