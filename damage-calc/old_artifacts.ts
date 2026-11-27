@@ -28,3 +28,13 @@
 //       return artiScale + Math.min(inputValues.targetNumberOfDebuffs * 0.03, Artifacts.tyrants_descent.additional[Artifacts.tyrants_descent.scale.indexOf(artiScale)])
 //     }
 //   }),
+// spear_of_a_new_dawn_old: new Artifact({
+//   id: 'spear_of_a_new_dawn',
+//   name: 'Spear of a New Dawn',
+//   type: ArtifactDamageType.aftermath,
+//   artifactSpecific:['targetDefenseDownAftermath'],
+//   attackPercent: 0.4,
+//   penetrate: 0.7,
+//   exclusive: HeroClass.knight,
+//   applies: (skill: Skill) => skill.id === 's1' || skill.s1Benefits,
+// }),

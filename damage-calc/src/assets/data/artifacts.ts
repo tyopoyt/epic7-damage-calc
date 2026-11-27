@@ -120,6 +120,13 @@ export const Artifacts: Record<string, Artifact> = {
     value: (_artiScale: number, inputValues: DamageFormData) => inputValues.turnStack * 0.05,
     speedBoost: (inputValues: DamageFormData) => inputValues.turnStack * 0.05,
   }),
+  covert_service: new Artifact({
+    id: 'covert_service',
+    name: 'Covert Service',
+    maxHP: 1.1,
+    exclusive: HeroClass.soul_weaver,
+    type: ArtifactDamageType.health_only
+  }),
   discreet_hands: new Artifact({
     id: 'discreet_hands',
     type: ArtifactDamageType.attack,
@@ -566,16 +573,6 @@ export const Artifacts: Record<string, Artifact> = {
     type: ArtifactDamageType.aftermath,
     artifactSpecific:['targetDefenseDownAftermath'],
     attackPercent: 0.5,
-    penetrate: 0.7,
-    exclusive: HeroClass.knight,
-    applies: (skill: Skill) => skill.id === 's1' || skill.s1Benefits,
-  }),
-  spear_of_a_new_dawn_old: new Artifact({
-    id: 'spear_of_a_new_dawn',
-    name: 'Spear of a New Dawn',
-    type: ArtifactDamageType.aftermath,
-    artifactSpecific:['targetDefenseDownAftermath'],
-    attackPercent: 0.4,
     penetrate: 0.7,
     exclusive: HeroClass.knight,
     applies: (skill: Skill) => skill.id === 's1' || skill.s1Benefits,

@@ -114,76 +114,6 @@ export const Heroes: Record<string, Hero> = {
       })
     }
   }),
-  abyssal_yufine_old: new Hero({
-    name: 'Abyssal Yufine',
-    element: HeroElement.dark,
-    class: HeroClass.knight,
-    baseAttack: 830,
-    baseHP: 6619,
-    baseDef: 713,
-    heroSpecific: ['casterDefense', 'casterHasTrauma'],
-    attackIncrease: (inputValues: DamageFormData) => {
-      let boost = 1;
-
-      if (inputValues.casterHasTrauma) {
-        boost += 1
-
-        const defenseBeforeTrauma = Number(inputValues.casterDefense)
-                                      * (1 + (inputValues.casterDefenseUp ? BattleConstants.targetDefenseUp : 0)
-                                      + (inputValues.casterVigor ? BattleConstants.casterVigor - 1 : 0)
-                                      + (inputValues.casterFury ? BattleConstants['caster-fury'] - 1 : 0)
-                                      + (inputValues.casterDefenseDown ? BattleConstants.targetDefenseDown : 0));
-        if (defenseBeforeTrauma >= 2000) {
-          boost += 1;
-        }
-      }
-
-      return boost;
-    },
-    skills: {
-      s1: new Skill({
-        id: 's1',
-        defenseScaling: true,
-        rate: (soulburn: boolean) => soulburn ? 0.9 : 0.7,
-        pow: () => 1,
-        flat: (soulburn: boolean, inputValues: DamageFormData, artifact: Artifact) => {
-          return inputValues.casterFinalDefense(artifact) * (soulburn ? 1.1 : 0.9)
-        },
-        flatTip: (soulburn: boolean) => ({caster_defense: soulburn ? 110 : 90}),
-        enhance: [0.05, 0, 0.05, 0.05, 0, 0.15],
-        isAOE: () => true,
-        soulburn: true
-      }),
-      s1_bis: new Skill({
-        name: 'abyssalYufineUnbridledOutburst',
-        id: 's1_bis',
-        rate: () => 0.8,
-        pow: () => 0.9,
-        penetrate: () => 0.7,
-        enhanceFrom: 's1',
-        s1Benefits: true,
-        isSingle: () => true,
-        canCounter: true
-      }),
-      s1_bis_soulburn: new Skill({
-        name: 'abyssalYufineUnbridledOutburstSoulburn',
-        id: 's1_bis_soulburn',
-        rate: () => 1.25,
-        pow: () => 0.9,
-        penetrate: () => 0.7,
-        enhanceFrom: 's1',
-        s1Benefits: true,
-        isSingle: () => true,
-      }),
-      s3: new Skill({
-        id: 's3',
-        rate: () => 1.1,
-        pow: () => 1,
-        enhance: [0.05, 0.05, 0, 0.05, 0.05, 0.1],
-        isAOE: () => true,
-      })
-    }
-  }),
   achates: new Hero({
     element: HeroElement.fire,
     class: HeroClass.soul_weaver,
@@ -589,46 +519,6 @@ export const Heroes: Record<string, Hero> = {
         pow: () => 1.1,
         detonate: DoT.burn,
         detonation: () => 1.4,
-        enhance: [0.05, 0, 0, 0, 0.15],
-        isSingle: () => true,
-      })
-    }
-  }),
-  aki_old: new Hero({
-    element: HeroElement.fire,
-    class: HeroClass.warrior,
-    baseAttack: 1304,
-    baseHP: 5663,
-    baseDefense: 668,
-    heroSpecific: ['targetBurnDetonate'],
-    dot: [DoT.burn],
-    innateAttackIncrease: (inputValues: DamageFormData) => {
-      let boost = 0.35;
-      for (let i = 0; i < inputValues.molagoras2; i++) {
-        boost += Heroes.aki.skills.s2.enhance[i];
-      }
-      return boost;
-    },
-    skills: {
-      s1: new Skill({
-        id: 's1',
-        rate: () => 0.5,
-        pow: () => 1,
-        detonate: DoT.burn,
-        detonation: () => 1.3,
-        enhance: [0.05, 0, 0.1, 0, 0.15],
-        isSingle: () => true,
-      }),
-      s2: new Skill({
-        id: 's2',
-        enhance: [0.02, 0.03, 0.03, 0.03, 0.04],
-      }),
-      s3: new Skill({
-        id: 's3',
-        rate: () => 0.7,
-        pow: () => 1.1,
-        detonate: DoT.burn,
-        detonation: () => 1.3,
         enhance: [0.05, 0, 0, 0, 0.15],
         isSingle: () => true,
       })
@@ -2052,63 +1942,6 @@ export const Heroes: Record<string, Hero> = {
       })
     }
   }),
-  blooming_lidica_old: new Hero({
-    element: HeroElement.earth,
-    class: HeroClass.thief,
-    heroSpecific: ['casterSpeed', 'casterMaxHP', 'enemyNumberOfDebuffs', 'targetSpeed', 'exclusiveEquipment3'],
-    baseAttack: 1057,
-    baseHP: 5542,
-    baseDefense: 532,
-    speedIncrease: (inputValues: DamageFormData) => 1 + Math.min(inputValues.enemyNumberOfDebuffs, 10) * 0.07,
-    skills: {
-      s1: new Skill({
-        id: 's1',
-        hpScaling: true,
-        rate: () => 0.5,
-        pow: () => 1,
-        flat: (soulburn: boolean, inputValues: DamageFormData, artifact: Artifact) => inputValues.casterFinalMaxHP(artifact) * 0.12,
-        flatTip: () => ({ casterMaxHP: 12 }),
-        enhance: [0.05, 0.05, 0, 0.1, 0.1],
-        isSingle: () => true,
-      }),
-      s2: new Skill({
-        id: 's2',
-        // name: 'belianIncursion',
-        hpScaling: true,
-        rate: () => 0.5,
-        pow: () => 1,
-        enhance: [0.05, 0.05, 0.05, 0.05, 0.1],
-        flat: (soulburn: boolean, inputValues: DamageFormData, artifact: Artifact) => inputValues.casterFinalMaxHP(artifact) * 0.07,
-        flatTip: () => ({ casterMaxHP: 7 }),
-        isExtra: true,
-        isAOE: () => true,
-      }),
-      s3: new Skill({
-        id: 's3',
-        hpScaling: true,
-        rate: () => 0.5,
-        pow: () => 1,
-        enhance: [0.05, 0.05, 0, 0.1, 0.1],
-        flat: (soulburn: boolean, inputValues: DamageFormData, artifact: Artifact) => inputValues.casterFinalMaxHP(artifact) * 0.3,
-        flatTip: () => ({ casterMaxHP: 30 }),
-        exclusiveEquipmentMultiplier: (inputValues: DamageFormData) => inputValues.exclusiveEquipment3 ? 0.1 : 0,
-        penetrate: (soulburn: boolean, inputValues: DamageFormData, artifact: Artifact, casterAttack: number, casterSpeed: number) => {
-          const penetration = 0.5;
-          let penDiff = 0;
-          const targetSpeed = inputValues.targetFinalSpeed();
-
-          if (targetSpeed < casterSpeed) {
-            penDiff = (casterSpeed - targetSpeed) * 0.00296;
-          }
-
-          return Math.min(Math.max(0, penDiff + penetration), 1);
-        },
-        penetrateTip: () => ({caster_target_spd_diff: 0.00296}),
-        isSingle: () => true,
-        noCrit: true,
-      })
-    }
-  }),
   boss_arunka: new Hero({
     element: HeroElement.light,
     class: HeroClass.knight,
@@ -2273,6 +2106,31 @@ export const Heroes: Record<string, Hero> = {
         penetrate: () => 1,
         enhanceFrom: 's1',
         isExtra: true,
+        isAOE: () => true,
+      }),
+    }
+  }),
+  bunny_girl_maid_cecilia: new Hero({
+    element: HeroElement.earth,
+    class: HeroClass.soul_weaver,
+    baseAttack: 621,
+    baseDefense: 775,
+    baseHP: 6034,
+    heroSpecific: ['casterMaxHP', 'casterFightingSpirit'],
+    skills: {
+      s1: new Skill({
+        id: 's1',
+        rate: () => 1,
+        pow: () => 1,
+        enhance: [0.05, 0, 0.1, 0, 0.15],
+        isSingle: () => true,
+      }),
+      s3: new Skill({
+        id: 's3',
+        rate: () => 1.2,
+        pow: () => 1,
+        afterMath: (hitType: HitType, inputValues: DamageFormData) => new AftermathSkill({ hpPercent: 0.2 * (1 + inputValues.casterFightingSpirit * 0.005) }),
+        enhance: [0.05, 0.05, 0, 0.05, 0.15],
         isAOE: () => true,
       }),
     }
@@ -2614,39 +2472,6 @@ export const Heroes: Record<string, Hero> = {
       })
     }
   }),
-  celestial_mercedes_old: new Hero({
-    element: HeroElement.dark,
-    class: HeroClass.mage,
-    baseAttack: 1187,
-    baseHP: 4491,
-    baseDefense: 627,
-    heroSpecific: ['targetMaxHP'],
-    skills: {
-      s1: new Skill({
-        id: 's1',
-        rate: () => 1,
-        pow: () => 1,
-        enhance: [0.05, 0.1, 0, 0, 0.15],
-        isSingle: () => true,
-      }),
-      s2: new Skill({
-        id: 's2',
-        rate: () => 0.9,
-        pow: () => 0.9,
-        flat: (soulburn: boolean, inputValues: DamageFormData, _artifact: Artifact) => inputValues.targetFinalMaxHP() * 0.04,
-        flatTip: () => ({ targetMaxHP: 4 }),
-        enhance: [0.05, 0.05, 0.1, 0.1, 0.1],
-        isAOE: () => true,
-      }),
-      s3: new Skill({
-        id: 's3',
-        rate: () => 1.2,
-        pow: () => 0.8,
-        enhance: [0.1, 0.1, 0, 0.15, 0.15],
-        isAOE: () => true,
-      })
-    }
-  }),
   celine: new Hero({
     element: HeroElement.earth,
     class: HeroClass.thief,
@@ -2867,50 +2692,6 @@ export const Heroes: Record<string, Hero> = {
       })
     }
   }),
-  chaos_sect_axe_old: new Hero({
-    element: HeroElement.dark,
-    class: HeroClass.warrior,
-    baseAttack: 1144,
-    baseHP: 4895,
-    baseDefense: 543,
-    heroSpecific: ['casterMaxHP', 'skillTreeCompleted'],
-    skills: {
-      s1: new Skill({
-        id: 's1',
-        hpScaling: true,
-        rate: () => 0.7,
-        pow: () => 0.95,
-        flat: (soulburn: boolean, inputValues: DamageFormData, artifact: Artifact) => inputValues.casterFinalMaxHP(artifact) * 0.06,
-        flatTip: () => ({ casterMaxHP: 6 }),
-        enhance: [0.05, 0.05, 0.1, 0.15],
-        isSingle: () => true,
-      }),
-      s2: new Skill({
-        id: 's2',
-        hpScaling: true,
-        rate: () => 0.7,
-        pow: () => 0.95,
-        mult: (soulburn: boolean, inputValues: DamageFormData, _artifact: Artifact) => inputValues.skillTreeCompleted ? 1.1 : 1,
-        multTip: (inputValues: DamageFormData) => (inputValues.skillTreeCompleted ? { skill_tree: 10 } : null),
-        flat: (soulburn: boolean, inputValues: DamageFormData, artifact: Artifact) => inputValues.casterFinalMaxHP(artifact) * 0.08,
-        flatTip: () => ({ casterMaxHP: 8 }),
-        enhance: [0.05, 0.05, 0.1, 0.15],
-        isAOE: () => true,
-        canCounter: true,
-      }),
-      s3: new Skill({
-        id: 's3',
-        hpScaling: true,
-        rate: () => 1,
-        pow: () => 0.9,
-        flat: (soulburn: boolean, inputValues: DamageFormData, artifact: Artifact) => inputValues.casterFinalMaxHP(artifact) * 0.2,
-        flatTip: () => ({ casterMaxHP: 20 }),
-        penetrate: (soulburn: boolean, inputValues: DamageFormData) => inputValues.elementalAdvantage ? 0.4 : 0,
-        enhance: [0.05, 0.05, 0.05, 0, 0, 0.1, 0.15],
-        isSingle: () => true,
-      })
-    }
-  }),
     charles: new Hero({
     element: HeroElement.earth,
     class: HeroClass.knight,
@@ -3125,47 +2906,6 @@ export const Heroes: Record<string, Hero> = {
         pow: () => 0.9,
         flat: (soulburn: boolean, inputValues: DamageFormData, artifact: Artifact) => inputValues.casterFinalMaxHP(artifact) * (soulburn ? 0.3 : 0.1),
         flatTip: (soulburn: boolean) => ({ casterMaxHP: soulburn ? 30 : 10 }),
-        enhance: [0.05, 0.05, 0.05, 0, 0, 0.1, 0.15],
-        isSingle: () => true,
-      })
-    }
-  }),
-  church_of_ilryos_axe_old: new Hero({
-    element: HeroElement.dark,
-    class: HeroClass.warrior,
-    baseAttack: 1144,
-    baseHP: 4895,
-    baseDefense: 543,
-    heroSpecific: ['casterMaxHP'],
-    dot: [DoT.bleed],
-    skills: {
-      s1: new Skill({
-        id: 's1',
-        hpScaling: true,
-        rate: () => 0.85,
-        pow: () => 0.95,
-        flat: (soulburn: boolean, inputValues: DamageFormData, artifact: Artifact) => inputValues.casterFinalMaxHP(artifact) * 0.04,
-        flatTip: () => ({ casterMaxHP: 4 }),
-        enhance: [0.05, 0.05, 0.1, 0.15],
-        isSingle: () => true,
-      }),
-      s2: new Skill({
-        id: 's2',
-        hpScaling: true,
-        rate: () => 0.75,
-        pow: () => 0.95,
-        flat: (soulburn: boolean, inputValues: DamageFormData, artifact: Artifact) => inputValues.casterFinalMaxHP(artifact) * 0.05,
-        flatTip: () => ({ casterMaxHP: 5 }),
-        enhance: [0.05, 0.05, 0.1, 0.15],
-        isAOE: () => true,
-      }),
-      s3: new Skill({
-        id: 's3',
-        hpScaling: true,
-        rate: () => 1.2,
-        pow: () => 0.9,
-        flat: (soulburn: boolean, inputValues: DamageFormData, artifact: Artifact) => inputValues.casterFinalMaxHP(artifact) * 0.1,
-        flatTip: () => ({ casterMaxHP: 10 }),
         enhance: [0.05, 0.05, 0.05, 0, 0, 0.1, 0.15],
         isSingle: () => true,
       })
@@ -3606,39 +3346,6 @@ export const Heroes: Record<string, Hero> = {
         enhance: [0.05, 0.05, 0, 0.05, 0.1, 0.1],
         isSingle: () => true,
         ignoreDamageTransfer: () => true,
-      })
-    }
-  }),
-  dark_corvus_old: new Hero({
-    element: HeroElement.dark,
-    class: HeroClass.warrior,
-    baseAttack: 966,
-    baseHP: 7323,
-    baseDefense: 657,
-    heroSpecific: ['casterMaxHP'],
-    skills: {
-      s1: new Skill({
-        id: 's1',
-        hpScaling: true,
-        rate: () => 0.7,
-        pow: () => 1,
-        flat: (soulburn: boolean, inputValues: DamageFormData, artifact: Artifact) => inputValues.casterFinalMaxHP(artifact) * 0.07,
-        flatTip: () => ({ casterMaxHP: 7 }),
-        enhance: [0.05, 0, 0, 0.1, 0, 0.15],
-        isSingle: () => true,
-      }),
-      s3: new Skill({
-        id: 's3',
-        hpScaling: true,
-        noCrit: true,
-        soulburn: true,
-        rate: () => 0,
-        pow: () => 0.95,
-        flat: (soulburn: boolean, inputValues: DamageFormData, artifact: Artifact) => inputValues.casterFinalMaxHP(artifact) * (soulburn ? 0.375 : 0.25),
-        flatTip: (soulburn: boolean) => ({ casterMaxHP: soulburn ? 37.5 : 25 }),
-        penetrate: () => 1.0,
-        enhance: [0.05, 0.05, 0, 0.05, 0.1, 0.1],
-        isSingle: () => true,
       })
     }
   }),
@@ -4419,6 +4126,38 @@ export const Heroes: Record<string, Hero> = {
         id: 's3',
         rate: () => 1,
         pow: () => 1,
+        penetrate: (soulburn: boolean, inputValues: DamageFormData) => 0.35 * (Math.min(inputValues.soulburnStack, 2)),
+        enhance: [0.05, 0.05, 0.05, 0.05, 0.1],
+        isAOE: () => true,
+      })
+    }
+  }),
+  eternal_wanderer_ludwig_old: new Hero({
+    element: HeroElement.dark,
+    class: HeroClass.mage,
+    baseAttack: 1412,
+    baseHP: 4248,
+    baseDefense: 645,
+    heroSpecific: ['soulburnStack'],
+    skills: {
+      s1: new Skill({
+        id: 's1',
+        rate: () => 1,
+        pow: () => 1,
+        enhance: [0.05, 0.05, 0.05, 0.05, 0.1],
+        isSingle: () => true,
+      }),
+      s2:  new Skill({
+        id: 's2',
+        rate: () => 1.6,
+        pow: () => 1,
+        enhance: [0.05, 0.05, 0, 0.05, 0.15],
+        isSingle: () => true,
+      }),
+      s3:  new Skill({
+        id: 's3',
+        rate: () => 1,
+        pow: () => 1,
         penetrate: (soulburn: boolean, inputValues: DamageFormData) => 0.3 * (Math.min(inputValues.soulburnStack, 2)),
         enhance: [0.05, 0.05, 0.05, 0.05, 0.1],
         isAOE: () => true,
@@ -5123,6 +4862,52 @@ export const Heroes: Record<string, Hero> = {
     }
   }),
   guard_captain_krau: new Hero({
+    element: HeroElement.fire,
+    class: HeroClass.warrior,
+    baseAttack: 984,
+    baseDefense: 637,
+    baseHP: 6266,
+    heroSpecific: ['casterDefense', 'exclusiveEquipment3'],
+    skills: {
+      s1: new Skill({
+        id: 's1',
+        defenseScaling: true,
+        rate: () => 0.7,
+        pow: () => 1,
+        flat: (soulburn: boolean, inputValues: DamageFormData, artifact: Artifact) =>  inputValues.casterFinalDefense(artifact) * 0.85,
+        flatTip: () => ({ casterDefense: 85 }),
+        afterMath: (hitType: HitType) => (hitType !== HitType.miss) ? new AftermathSkill({ defensePercent: 0.9 }) : null,
+        enhance: [0.05, 0, 0.1, 0, 0.15],
+        isSingle: () => true,
+      }),
+      s2: new Skill({
+        id: 's2',
+        defenseScaling: true,
+        rate: () => 0.7,
+        pow: () => 1,
+        flat: (soulburn: boolean, inputValues: DamageFormData, artifact: Artifact) =>  inputValues.casterFinalDefense(artifact) * 1.4,
+        flatTip: () => ({ casterDefense: 140 }),
+        enhance: [0.05, 0, 0.1, 0, 0.15],
+        isSingle: () => true,
+      }),
+      s3: new Skill({
+        id: 's3',
+        defenseScaling: true,
+        rate: (soulburn: boolean) => soulburn ? 0.6 : 0.3,
+        pow: () => 1,
+        flat: (soulburn: boolean, inputValues: DamageFormData, artifact: Artifact) => inputValues.casterFinalDefense(artifact) * (soulburn ? 1.6 : 0.7),
+        flatTip: (soulburn: boolean) => ({ casterDefense: (soulburn ? 160 : 70) }),
+        enhance: [0.05, 0.05, 0, 0.1, 0.1],
+        soulburn: true,
+        penetrate: () => 1,
+        exclusiveEquipmentMultiplier: (inputValues: DamageFormData) => inputValues.exclusiveEquipment3 ? 0.2 : 0,
+        isSingle: (inputValues: DamageFormData, soulburn: boolean) => soulburn,
+        isAOE: (inputValues: DamageFormData, soulburn: boolean) => !soulburn,
+        noCrit: true
+      }),
+    }
+  }),
+  guard_captain_krau_old: new Hero({
     element: HeroElement.fire,
     class: HeroClass.warrior,
     baseAttack: 984,
@@ -6308,47 +6093,6 @@ export const Heroes: Record<string, Hero> = {
       })
     }
   }),
-  kawerik_old: new Hero({
-    element: HeroElement.fire,
-    class: HeroClass.mage,
-    baseAttack: 1306,
-    baseHP: 4248,
-    baseDefense: 652,
-    heroSpecific: ['exclusiveEquipment3', 'casterSpeed', 'targetSpeed'],
-    skills: {
-      s1: new Skill({
-        id: 's1',
-        speedScaling: true,
-        rate: () => 0.9,
-        pow: () => 1,
-        mult: (soulburn: boolean, inputValues: DamageFormData, _artifact: Artifact) => 1 + inputValues.casterFinalSpeed() * 0.00075,
-        multTip: () => ({ casterSpeed: 0.075 }),
-        enhance: [0.05, 0, 0.1, 0, 0.15],
-        isSingle: () => true,
-      }),
-      s2: new Skill({
-        id: 's2',
-        rate: () => 1.4,
-        pow: () => 1,
-        mult: (soulburn: boolean, inputValues: DamageFormData, _artifact: Artifact) => 1 + inputValues.targetFinalSpeed() * 0.003,
-        multTip: () => ({ targetSpeed: 0.3 }),
-        enhance: [0.05, 0, 0.1, 0, 0.15],
-        isSingle: () => true,
-      }),
-      s3: new Skill({
-        id: 's3',
-        speedScaling: true,
-        rate: () => 0.8,
-        pow: () => 0.95,
-        mult: (soulburn: boolean, inputValues: DamageFormData, _artifact: Artifact) => 1 + inputValues.casterFinalSpeed() * 0.00075,
-        multTip: () => ({ casterSpeed: 0.075 }),
-        penetrate: () => 0.3,
-        exclusiveEquipmentMultiplier: (inputValues: DamageFormData) => inputValues.exclusiveEquipment3 ? 0.2 : 0,
-        enhance: [0.05, 0.05, 0, 0.1, 0.15],
-        isAOE: () => true,
-      })
-    }
-  }),
   kayron: new Hero({
     element: HeroElement.fire,
     class: HeroClass.thief,
@@ -7192,42 +6936,6 @@ export const Heroes: Record<string, Hero> = {
         enhance: [0.05, 0.05, 0, 0.05, 0.15],
         isSingle: () => true,
         onlyCrit: () => true,
-      }),
-      s3_splash: new Skill({
-        id: 's3_splash',
-        name: 's3_splash',
-        rate: () => 0,
-        pow: () => 0,
-        afterMath: () => new AftermathSkill({ attackPercent: 1.2 }),
-        noCrit: true,
-        noMiss: true,
-      })
-    }
-  }),
-  little_queen_charlotte_old: new Hero({
-    element: HeroElement.light,
-    class: HeroClass.warrior,
-    baseAttack: 1119,
-    baseHP: 6266,
-    baseDefense: 627,
-    heroSpecific: ['targetDefenseDownAftermath'],
-    skills: {
-      s1: new Skill({
-        id: 's1',
-        rate: () => 1.2,
-        pow: () => 1,
-        enhance: [0.05, 0.05, 0.05, 0.05, 0.1],
-        isSingle: () => true,
-      }),
-      s3: new Skill({
-        id: 's3',
-        rate: () => 1.5,
-        pow: () => 1,
-        mult: (soulburn: boolean, inputValues: DamageFormData, _artifact: Artifact) => inputValues.elementalAdvantage ? 1.5 : 1,
-        multTip: () => ({ elementalAdvantage: 50 }),
-        penetrate: () => 0.5,
-        enhance: [0.05, 0.05, 0, 0.05, 0.15],
-        isSingle: () => true,
       }),
       s3_splash: new Skill({
         id: 's3_splash',
@@ -9167,6 +8875,36 @@ export const Heroes: Record<string, Hero> = {
     baseAttack: 1316,
     baseHP: 4777,
     baseDefense: 715,
+    heroSpecific: ['targetDefenseDownAftermath', 'targetCurrentHP'],
+    skills: {
+      s1: new Skill({
+        id: 's1',
+        rate: () => 0.7,
+        pow: () => 1,
+        afterMath: (hitType: HitType) => hitType !== HitType.miss ? new AftermathSkill(({ attackPercent: 0.7 })) : null,
+        noCrit: true,
+        enhance: [0.05, 0.05, 0, 0.1, 0.1],
+        isSingle: () => true,
+      }),
+      s3: new Skill({
+        id: 's3',
+        rate: () => 0.35,
+        pow: () => 1,
+        flat: (soulburn: boolean, inputValues: DamageFormData) => inputValues.targetCurrentHP * 0.09,
+        flatTip: () => ({ targetCurrentHP: 9 }),
+        penetrate: () => 1.0,
+        noCrit: true,
+        enhance: [0.05, 0.05, 0, 0.1, 0.1],
+        isAOE: () => true
+      }),
+    }
+  }),
+  requiem_roana_old: new Hero({
+    element: HeroElement.dark,
+    class: HeroClass.mage,
+    baseAttack: 1316,
+    baseHP: 4777,
+    baseDefense: 715,
     heroSpecific: ['targetDefenseDownAftermath'],
     skills: {
       s1: new Skill({
@@ -9968,33 +9706,6 @@ export const Heroes: Record<string, Hero> = {
       }),
     }
   }),
-  schniel_old: new Hero({
-    element: HeroElement.earth,
-    class: HeroClass.soul_weaver,
-    baseAttack: 694,
-    baseHP: 4855,
-    baseDefense: 655,
-    heroSpecific: ['skill3Stack'],
-    heroSpecificMaximums: {'skill3Stack': 2},
-    skills: {
-      s1: new Skill({
-        id: 's1',
-        rate: () => 1,
-        pow: () => 0.9,
-        enhance: [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.1],
-        isSingle: () => true,
-      }),
-      s3: new Skill({
-        id: 's3',
-        rate: () => 1,
-        pow: () => 1,
-        fixed: (hitType: HitType, inputValues: DamageFormData) => (hitType !== HitType.miss) ? 4000 * (inputValues.skill3Stack + 1)  : 0,
-        fixedTip: () => ({fixed: 4000, fixed_per_stack: 4000 }),
-        enhance: [0.05, 0.05, 0.05, 0, 0.1, 0.1, 0.1],
-        isAOE: () => true,
-      }),
-    }
-  }),
   school_nurse_yulha: new Hero({
     element: HeroElement.dark,
     class: HeroClass.thief,
@@ -10486,36 +10197,6 @@ export const Heroes: Record<string, Hero> = {
           }
         },
         multTip: () => ({per_fewer_target: 50}),
-      }),
-    }
-  }),
-  shadow_rose_old: new Hero({
-    element: HeroElement.dark,
-    class: HeroClass.knight,
-    baseAttack: 889,
-    baseHP: 5784,
-    baseDefense: 610,
-    skills: {
-      s1: new Skill({
-        id: 's1',
-        rate: () => 1,
-        pow: () => 1,
-        enhance: [0.05, 0.1, 0, 0, 0.15],
-        isSingle: () => true,
-      }),
-      s2: new Skill({
-        id: 's2',
-        rate: () => 1.5,
-        pow: () => 0.9,
-        enhance: [0.05, 0.05, 0.1, 0.1, 0.1],
-        isSingle: () => true,
-      }),
-      s3: new Skill({
-        id: 's3',
-        rate: () => 1.05,
-        pow: () => 0.8,
-        enhance: [0.1, 0.1, 0, 0.15, 0.15],
-        isAOE: () => true,
       }),
     }
   }),
@@ -11855,43 +11536,6 @@ export const Heroes: Record<string, Hero> = {
       }),
     }
   }),
-  urban_shadow_choux_old: new Hero({
-    name: 'Urban Shadow Choux', // TODO: translate when available
-    element: HeroElement.dark,
-    class: HeroClass.warrior,
-    baseAttack: 984,
-    baseHP: 6266,
-    baseDefense: 637,
-    heroSpecific: ['casterMaxHP', 'casterHasBzzt', 'targetInjuries'],
-    skills: {
-      s1: new Skill({
-        id: 's1',
-        hpScaling: true,
-        soulburn: true,
-        rate: (soulburn: boolean) => (soulburn ? 0.8 : 0.5),
-        pow: () => 1,
-        fixed: (hitType: HitType, inputValues: DamageFormData) => inputValues.casterHasBzzt ? 2000 : 0,
-        fixedTip: () => ({ caster_has_bzzt: 2000 }),
-        flat: (soulburn: boolean, inputValues: DamageFormData, artifact: Artifact) => inputValues.casterFinalMaxHP(artifact) * (soulburn ? 0.16 : 0.1),
-        flatTip: (soulburn: boolean) => ({ casterMaxHP: soulburn ? 16 : 10 }),
-        enhance: [0.05, 0.05, 0.05, 0.05, 0.1],
-        isSingle: () => true,
-      }),
-      s3: new Skill({
-        id: 's3',
-        hpScaling: true,
-        rate: () => 0.5,
-        pow: () => 1,
-        fixed: (hitType: HitType, inputValues: DamageFormData) => inputValues.casterHasBzzt ? 2000 : 0,
-        fixedTip: () => ({ caster_has_bzzt: 2000 }),
-        fixed2: (hitType: HitType, inputValues: DamageFormData) => inputValues.targetInjuries * 0.6,
-        flat: (soulburn: boolean, inputValues: DamageFormData, artifact: Artifact) => inputValues.casterFinalMaxHP(artifact) * 0.25,
-        flatTip: () => ({ casterMaxHP: 25 }),
-        enhance: [0.05, 0.05, 0, 0.1, 0.1],
-        isSingle: () => true,
-      }),
-    }
-  }),
   verdant_adin: new Hero({
     element: HeroElement.earth,
     class: HeroClass.thief,
@@ -11970,6 +11614,41 @@ export const Heroes: Record<string, Hero> = {
     baseHP: 5461,
     baseDefense: 634,
     heroSpecific: ['targetMaxHP'],
+    barrier: (hero: Hero, skill: Skill, artifact: Artifact, inputValues: DamageFormData, attackMultiplier: number, soulburn: boolean) => hero.getAttack(artifact, inputValues, attackMultiplier, skill, soulburn, HitType.normal) * 1.0,
+    barrierSkills: ['S2'],
+    skills: {
+      s1: new Skill({
+        id: 's1',
+        rate: () => 1.2,
+        pow: () => 1,
+        enhance: [0.05, 0, 0.1, 0, 0.15],
+        isSingle: () => true,
+      }),
+      s2: new Skill({
+        id: 's2',
+        rate: (soulburn: boolean) => soulburn ? 1.45 : 1.2,
+        pow: () => 1,
+        enhance: [0.05, 0.05, 0.05, 0.05, 0.1],
+        isAOE: () => true,
+      }),
+      s3: new Skill({
+        id: 's3',
+        rate: () => 1.4,
+        pow: () => 1,
+        flat: (_soulburn: boolean, inputValues: DamageFormData, _artifact: Artifact) => inputValues.targetFinalMaxHP() * 0.07,
+        flatTip: () => ({ targetMaxHP: 7 }),
+        enhance: [0.05, 0.05, 0, 0.05, 0.15],
+        isSingle: () => true,
+      }),
+    }
+  }),
+  victorika_old: new Hero({
+    element: HeroElement.fire,
+    class: HeroClass.knight,
+    baseAttack: 1049,
+    baseHP: 5461,
+    baseDefense: 634,
+    heroSpecific: ['targetMaxHP'],
     skills: {
       s1: new Skill({
         id: 's1',
@@ -11987,7 +11666,7 @@ export const Heroes: Record<string, Hero> = {
       }),
       s3: new Skill({
         id: 's3',
-        rate: () => 1.4,                    
+        rate: () => 1.4,
         pow: () => 1,
         flat: (_soulburn: boolean, inputValues: DamageFormData, _artifact: Artifact) => inputValues.targetFinalMaxHP() * 0.05,
         flatTip: () => ({ targetMaxHP: 5 }),
@@ -11995,7 +11674,7 @@ export const Heroes: Record<string, Hero> = {
         isSingle: () => true,
       }),
     }
-  }), 
+  }),
   vigilante_leader_glenn: new Hero({
     element: HeroElement.earth,
     class: HeroClass.ranger,
