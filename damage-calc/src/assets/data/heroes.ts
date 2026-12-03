@@ -2198,6 +2198,7 @@ export const Heroes: Record<string, Hero> = {
     baseAttack: 1208,
     baseHP: 6488,
     baseDefense: 616,
+    heroSpecific: ['exclusiveEquipment1'],
     skills: {
       s1: new Skill({
         id: 's1',
@@ -2213,6 +2214,7 @@ export const Heroes: Record<string, Hero> = {
         pow: () => 0.95,
         mult: (soulburn: boolean, inputValues: DamageFormData, _artifact: Artifact) => inputValues.elementalAdvantage ? (soulburn ? 2.2 : 2) : 1,
         multTip: (soulburn: boolean) => ({ elementalAdvantage: soulburn ? 120 : 100 }),
+        penetrate: (soulburn: boolean, inputValues: DamageFormData) => inputValues.exclusiveEquipment1 ? 0.4 : 0,
         enhance: [0.05, 0.05, 0.05, 0, 0.05, 0.05, 0.1],
         ignoreDamageTransfer: () => true,
         ignoreDamageReduction: () => true,
