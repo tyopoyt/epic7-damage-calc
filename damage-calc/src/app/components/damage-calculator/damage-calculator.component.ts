@@ -540,9 +540,10 @@ export class DamageCalculatorComponent implements OnInit, OnDestroy {
                && this.reductionPresetControl.value?.id !== 'manual' && this.reductionPresetControl.value?.damageTransfer !== value) {
       this.reductionPresetControl.setValue(TargetReductionPresetGroups.default[0])
     } else if (field.startsWith('molagora')) { // Handle molagora slider
+      const molaSkill = this.hero.skills[field.slice(-2)];
       let modifier = 0;
       for (let i = 0; i < (value as number); i++) {
-        modifier += this.hero.skills[field.slice(-2)].enhance[i] * 100;
+        modifier += molaSkill.enhance[i] * (molaSkill.flatEnhance ? 1 : 100);
       }
       // TODO: better solution to changedAfterChecked if have a chance
       Promise.resolve().then(() => {

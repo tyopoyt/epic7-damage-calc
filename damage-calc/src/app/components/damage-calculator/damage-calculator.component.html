@@ -499,7 +499,7 @@
             <div class="multi-slide">
                 <div *ngFor="let skill of skills" class="neat-container full-width">
                     <app-slide-input #slideInput *ngIf="skill.enhance?.length"
-                        [label]="skill.id | translate:'skills'" [extraLabel]="'+' + molagoraModifiers['molagora' + skill.id] + '%'"
+                        [label]="skill.id | translate:'skills'" [extraLabel]="'+' + molagoraModifiers['molagora' + skill.id] + (skill.flatEnhance ? '' : '%')"
                         [max]="skill.enhance.length" [min]="0" [default]="skill.enhance.length" (valueChange)="inputChange('molagora' + skill.id, $event)"
                         [column]="screenService.mediumScreen.value">
                     </app-slide-input>

@@ -52,6 +52,8 @@ export class Skill {
     elementalAdvantage: (inputValues: DamageFormData) => boolean;
     enhance: number[];
     enhanceFrom: string;
+    // enhance values are flat amounts rather than percentages (affects slider label only)
+    flatEnhance: boolean;
     exclusiveEquipmentMultiplier: (inputValues: DamageFormData) => number;
     fixed: (hitType: HitType, inputValues: DamageFormData, artifact: Artifact, soulburn: boolean) => number;
     fixed2: (hitType: HitType, inputValues: DamageFormData, artifact: Artifact, soulburn: boolean) => number;
@@ -104,6 +106,7 @@ export class Skill {
         this.elementalAdvantage = _.get(data, 'elementalAdvantage', (inputValues: DamageFormData) => inputValues.elementalAdvantage);
         this.enhance = _.get(data, 'enhance', []);
         this.enhanceFrom = _.get(data, 'enhanceFrom', '');
+        this.flatEnhance = _.get(data, 'flatEnhance', false);
         this.exclusiveEquipmentMultiplier = _.get(data, 'exclusiveEquipmentMultiplier', () => 0);
         this.fixed = _.get(data, 'fixed', () => 0);
         this.fixed2 = _.get(data, 'fixed2', () => 0);

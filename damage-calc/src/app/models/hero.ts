@@ -11,7 +11,8 @@ export enum HeroElement {
     earth = 'earth',
     ice = 'ice',
     light = 'light',
-    dark = 'dark'
+    dark = 'dark',
+    aether = 'aether'
 }
 
 import { HeroClass, HeroStarGrade, HeroStarSign } from './hero-enums';

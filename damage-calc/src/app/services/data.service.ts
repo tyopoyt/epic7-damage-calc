@@ -58,12 +58,13 @@ export class DataService {
     'sweet_miracle'
   ]
 
-  advantageousElementMap = {
+  advantageousElementMap: Partial<Record<HeroElement, HeroElement | string>> = {
     [HeroElement.fire]: HeroElement.earth,
     [HeroElement.ice]: HeroElement.fire,
     [HeroElement.earth]: HeroElement.ice,
     [HeroElement.dark]: HeroElement.light,
     [HeroElement.light]: HeroElement.dark,
+    [HeroElement.aether]: 'lightdark',
   }
 
   constructor (private router: Router, private activatedRoute: ActivatedRoute) {}
