@@ -2129,7 +2129,7 @@ export const Heroes: Record<string, Hero> = {
         id: 's3',
         rate: () => 1.2,
         pow: () => 1,
-        afterMath: (hitType: HitType, inputValues: DamageFormData) => new AftermathSkill({ hpPercent: 0.2 * (1 + inputValues.casterFightingSpirit * 0.005) }),
+        afterMath: (hitType: HitType, inputValues: DamageFormData) => new AftermathSkill({ hpPercent: 0.2 + (inputValues.casterFightingSpirit * 0.005) }),
         enhance: [0.05, 0.05, 0, 0.05, 0.15],
         isAOE: () => true,
       }),
@@ -7554,6 +7554,7 @@ export const Heroes: Record<string, Hero> = {
         enhance: [0.05, 0.05, 0, 0.1, 0.1],
         isSingle: () => true,
         ignoreDamageTransfer: () => true,
+        ignoreDamageReduction: () => true,
       }),
     }
   }),
@@ -8072,6 +8073,47 @@ export const Heroes: Record<string, Hero> = {
       })
     }
   }),
+  nil: new Hero({
+    element: HeroElement.earth,
+    class: HeroClass.soul_weaver,
+    baseAttack: 621,
+    baseHP: 6034,
+    baseDefense: 775,
+    heroSpecific: ['casterPoisonMistStack'],
+    flatAttackIncrease: (inputValues: DamageFormData, _artifact: Artifact) => {
+      let boost = 250;
+      for (let i = 0; i < inputValues.molagoras2; i++) {
+        boost += Heroes.nil.skills.s2.enhance[i];
+      }
+      return boost * inputValues.casterPoisonMistStack;
+    },
+    skills: {
+      s1: new Skill({
+        id: 's1',
+        soulburn: true,
+        rate: () => 0.65,
+        pow: () => 1,
+        penetrate: () => 1,
+        noCrit: true,
+        isSingle: (inputValues: DamageFormData, soulburn: boolean) => !soulburn,
+        isAOE: (inputValues: DamageFormData, soulburn: boolean) => soulburn,
+      }),
+      s2: new Skill({
+        id: 's2',
+        enhance: [10, 10, 20, 20, 40],
+        flatEnhance: true,
+      }),
+      s3: new Skill({
+        id: 's3',
+        rate: () => 1,
+        pow: () => 1,
+        penetrate: () => 1,
+        noCrit: true,
+        enhance: [0.05, 0.05, 0, 0.1, 0.1],
+        isAOE: () => true,
+      }),
+    }
+  }),
   notos: new Hero({
     element: HeroElement.light,
     class: HeroClass.knight,
@@ -8490,6 +8532,57 @@ export const Heroes: Record<string, Hero> = {
         pow: () => 1.1,
         enhance: [0.05, 0, 0, 0, 0.15],
         isAOE: () => true,
+      }),
+    }
+  }),
+  psyche: new Hero({
+    element: HeroElement.aether,
+    class: HeroClass.knight,
+    baseAttack: 794,
+    baseHP: 7332,
+    baseDefense: 767,
+    heroSpecific: ['casterDefense'],
+    skills: {
+      s1: new Skill({
+        id: 's1',
+        name: 'psycheS1Psyche',
+        defenseScaling: true,
+        rate: () => 0.6,
+        pow: () => 1,
+        flat: (soulburn: boolean, inputValues: DamageFormData, artifact: Artifact) => inputValues.casterFinalDefense(artifact) * 0.8,
+        flatTip: () => ({ casterDefense: 80 }),
+        fixed: (hitType: HitType, inputValues: DamageFormData, artifact: Artifact) => inputValues.casterFinalDefense(artifact) * 1.5,
+        fixedTip: () => ({ casterDefense: 150 }),
+        enhance: [0.05, 0.05, 0.05, 0, 0.05, 0.05, 0.05, 0.1],
+        isAOE: () => true,
+      }),
+      s1_transcendent: new Skill({
+        id: 's1_transcendent',
+        name: 'psycheS1Transcendent',
+        defenseScaling: true,
+        rate: () => 1.2,
+        pow: () => 1,
+        flat: (soulburn: boolean, inputValues: DamageFormData, artifact: Artifact) => inputValues.casterFinalDefense(artifact) * 1.3,
+        flatTip: () => ({ casterDefense: 130 }),
+        enhanceFrom: 's1',
+        isAOE: () => true,
+        onlyCrit: () => true,
+        critDmgBoost: () => 10,
+        critDmgBoostCapped: true,
+      }),
+      s2_bis: new Skill({
+        id: 's2_bis',
+        name: 'psycheS2Transcendent',
+        defenseScaling: true,
+        rate: () => 1.5,
+        pow: () => 1,
+        penetrate: () => 0.7,
+        flat: (soulburn: boolean, inputValues: DamageFormData, artifact: Artifact) => inputValues.casterFinalDefense(artifact) * 1.85,
+        flatTip: () => ({ casterDefense: 185 }),
+        isAOE: () => true,
+        onlyCrit: () => true,
+        critDmgBoost: () => 10,
+        critDmgBoostCapped: true,
       }),
     }
   }),
