@@ -141,7 +141,7 @@ export class DamageService {
       detonation: skill.detonation(soulburn, this.damageForm) ? Math.round((skill.detonation(soulburn, this.damageForm) - 1) * 100) : 0,
       elementalAdvantage: skill.elementalAdvantage(this.damageForm),
       exEq: skill.exclusiveEquipmentMultiplier(this.damageForm) * 100,
-      fixed: fixedDamage * additionalDamageIncrease * additionalDamageReduction,
+      fixed: (fixedDamage + this.getBuffFixedDamage()) * additionalDamageIncrease * additionalDamageReduction,
       fixedTip: this.languageService.getSkillModTip(skill.fixedTip(fixedDamage, this.damageForm)),
       flat: Math.round(skill.flat(soulburn, this.damageForm, this.currentArtifact)),
       flatTip: this.languageService.getSkillModTip(skill.flatTip(soulburn, this.damageForm)),
@@ -219,8 +219,16 @@ export class DamageService {
                      + this.currentHero.getAfterMathSkillDamage(this.getSpecialFriendshipAftermathSkill(), hitType, soulburn, this.currentArtifact, this.damageForm, this.getGlobalAttackMult(), this.getGlobalDefenseMult(true), this.dataService.currentTarget);
     const artiDamage: number = this.currentHero.getAfterMathArtifactDamage(skill, this.currentArtifact, this.damageForm, this.getGlobalAttackMult(), this.getGlobalDefenseMult(true), this.dataService.currentTarget, soulburn, hitType) || 0;
     const skillDamage = this.currentHero.getAfterMathSkillDamage(skill, hitType, soulburn, this.currentArtifact, this.damageForm, this.getGlobalAttackMult(), this.getGlobalDefenseMult(true), this.dataService.currentTarget);
-    // if more of these buffs get added, would probably be better to handle this iteratively over a list of key: value pairs
-    return detonation + debuffDamage + buffDamage + artiDamage + skillDamage + (this.damageForm.casterHasCascade ? 4000 : 0) + (this.damageForm.casterHasAbundance ? 2000 : 0) + (this.damageForm.casterHasOathOfPunishment ? 4000 : 0);
+    return detonation + debuffDamage + buffDamage + artiDamage + skillDamage;
+  }
+
+  // if more of these buffs get added, would probably be better to handle this iteratively over a list of key: value pairs
+  getBuffFixedDamage() {
+    return (this.damageForm.casterHasCascade ? 4000 : 0) + (this.damageForm.casterHasAbundance ? 2000 : 0) + (this.damageForm.casterHasOathOfPunishment ? 4000 : 0);
+  }
+
+  getFixedDamage(skill: Skill, hitType: HitType, soulburn: boolean) {
+    return skill.fixed(hitType, this.damageForm, this.currentArtifact, soulburn) + skill.fixed2(hitType, this.damageForm, this.currentArtifact, soulburn) + this.getBuffFixedDamage();
   }
 
   // Get the final damage numbers to be displayed in the table
@@ -249,10 +257,10 @@ export class DamageService {
     return {
       skill: (skill.name || skill.id) + (soulburn ? '_soulburn' : (isExtra ? '_extra' : (isCounter && !skill.isCounter ? '_counter': ''))),
       // these 4 need isCounter back at the end if new skill that cares about it is added
-      crit: skill.noCrit || skill.onlyMiss ? null : Math.round(critHit * critDmg + ((skill.fixed(HitType.crit, this.damageForm, this.currentArtifact, soulburn) + skill.fixed2(HitType.crit, this.damageForm, this.currentArtifact, soulburn)) * additionalDamageIncrease * additionalDamageReduction * damageTransferReduction) + this.getAfterMathDamage(skill, HitType.crit, soulburn)),
-      crush: skill.noCrit || skill.onlyCrit(soulburn) || skill.onlyMiss ? null : Math.round(crush + ((skill.fixed(HitType.crush, this.damageForm, this.currentArtifact, soulburn) + skill.fixed2(HitType.crush, this.damageForm, this.currentArtifact, soulburn)) * additionalDamageIncrease * additionalDamageReduction * damageTransferReduction) + this.getAfterMathDamage(skill, HitType.crush, soulburn)),
-      normal: skill.onlyCrit(soulburn) || skill.onlyMiss ? null : Math.round(hit + ((skill.fixed(HitType.normal, this.damageForm, this.currentArtifact, soulburn) + skill.fixed2(HitType.normal, this.damageForm, this.currentArtifact, soulburn)) * additionalDamageIncrease * additionalDamageReduction * damageTransferReduction) + this.getAfterMathDamage(skill, HitType.normal, soulburn)),
-      miss: skill.noMiss ? null : Math.round(miss + ((skill.fixed(HitType.miss, this.damageForm, this.currentArtifact, soulburn) + skill.fixed2(HitType.miss, this.damageForm, this.currentArtifact, soulburn)) * additionalDamageIncrease * additionalDamageReduction * damageTransferReduction) + this.getAfterMathDamage(skill, HitType.miss, soulburn))
+      crit: skill.noCrit || skill.onlyMiss ? null : Math.round(critHit * critDmg + (this.getFixedDamage(skill, HitType.crit, soulburn) * additionalDamageIncrease * additionalDamageReduction * damageTransferReduction) + this.getAfterMathDamage(skill, HitType.crit, soulburn)),
+      crush: skill.noCrit || skill.onlyCrit(soulburn) || skill.onlyMiss ? null : Math.round(crush + (this.getFixedDamage(skill, HitType.crush, soulburn) * additionalDamageIncrease * additionalDamageReduction * damageTransferReduction) + this.getAfterMathDamage(skill, HitType.crush, soulburn)),
+      normal: skill.onlyCrit(soulburn) || skill.onlyMiss ? null : Math.round(hit + (this.getFixedDamage(skill, HitType.normal, soulburn) * additionalDamageIncrease * additionalDamageReduction * damageTransferReduction) + this.getAfterMathDamage(skill, HitType.normal, soulburn)),
+      miss: skill.noMiss ? null : Math.round(miss + (this.getFixedDamage(skill, HitType.miss, soulburn) * additionalDamageIncrease * additionalDamageReduction * damageTransferReduction) + this.getAfterMathDamage(skill, HitType.miss, soulburn))
     };
   }
 
